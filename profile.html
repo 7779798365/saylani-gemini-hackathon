@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="feed.html" class="logo">Mini Social</a>
+            <div class="user-info">
+                <a href="feed.html">Feed</a>
+                <a href="myposts.html">My Posts</a>
+                <a href="profile.html">Profile</a>
+                <button id="theme-toggle-btn">🌙</button>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/150" alt="Profile Picture" id="profile-pic" class="profile-pic">
+            <div class="profile-info">
+                <h1 id="profile-username">Username</h1>
+                <p id="profile-email">user@example.com</p>
+                <p id="profile-bio">This is a bio.</p>
+            </div>
+        </div>
+
+        <div class="edit-profile-form">
+            <h2>Edit Profile</h2>
+            <form id="profile-form">
+                <label for="bio">Bio</label>
+                <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
+                
+                <label for="profile-pic-url">Profile Picture URL</label>
+                <input type="text" id="profile-pic-url" placeholder="https://example.com/image.png">
+                
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

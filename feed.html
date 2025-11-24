@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Feed</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="feed.html" class="logo">Mini Social</a>
+            <div class="user-info">
+                <a href="myposts.html">My Posts</a>
+                <a href="profile.html">Profile</a>
+                <button id="theme-toggle-btn">🌙</button>
+                <p>Welcome, <span id="user-name"></span></p>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="create-post">
+            <div class="create-post-header">
+                <h2>Create a Post</h2>
+                <button id="ai-suggestion-btn">✨ Get AI Suggestion</button>
+            </div>
+            <form id="create-post-form">
+                <textarea id="post-text" placeholder="What's on your mind?"></textarea>
+                <div class="image-input-container">
+                    <input type="text" id="post-image-url" placeholder="Image URL (optional)">
+                    <button type="button" id="ai-image-btn">Generate AI Image</button>
+                </div>
+                <button type="submit">Post</button>
+            </form>
+        </div>
+
+        <div class="feed">
+            <h2>Feed</h2>
+            <div class="filter-container">
+                <input type="text" id="search-bar" placeholder="Search posts...">
+                <select id="sort-options">
+                    <option value="latest">Latest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="most-liked">Most Liked</option>
+                </select>
+            </div>
+            <div id="posts-container"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
